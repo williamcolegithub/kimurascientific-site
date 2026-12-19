@@ -1,7 +1,26 @@
 # kimurascientific.com
 
-The website of Kimura Scientific. One static page served by GitHub Pages from the `main` branch. There is no build step.
+The website of Kimura Scientific. A static site served by GitHub Pages from the `main` branch.
 
 The contact form posts to Formspree. `CNAME` must stay `kimurascientific.com`. DNS is on Cloudflare.
+
+## Blog
+
+`tools/build_blog.py` writes everything under `blog/` and `sitemap.xml`. Do not edit those by hand.
+The "Update blog" GitHub Action runs it every hour and commits any change.
+
+Posts come from two places:
+
+- The HeyCatch feed for Know Your Lines. These get the topic "Interview prep". The key is the
+  repository secret `HEYCATCH_API_KEY`.
+- Files in `posts/`. One HTML file per post, named for its address. The first line is a comment
+  with the details, then the body:
+
+```
+<!-- {"title": "A title", "topic": "AI systems", "date": "2027-01-15", "description": "One sentence."} -->
+<p>The post.</p>
+```
+
+Each topic gets its own page at `/blog/topic/<topic>/`.
 
 Preview: `python3 -m http.server 8000`
