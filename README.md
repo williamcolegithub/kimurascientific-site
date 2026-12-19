@@ -17,7 +17,7 @@ Posts come from two places:
   with the details, then the body:
 
 ```
-<!-- {"title": "A title", "topic": "AI systems", "date": "2027-01-15", "description": "One sentence."} -->
+<!-- {"title": "A title", "topic": "Data science", "date": "2027-01-15", "description": "One sentence."} -->
 <p>The post.</p>
 ```
 
