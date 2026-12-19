@@ -52,7 +52,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
 .kanji{position:absolute;right:max(48px,calc((100vw - 1240px)/2 + 48px));top:12vh;height:min(64vh,620px);width:auto;opacity:.92}
 .contact{position:relative;min-height:56vh;display:flex;flex-direction:column;justify-content:center}
 .contact .big{font-size:clamp(3.4rem,9vw,8rem);font-weight:500;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;margin-bottom:clamp(40px,7vh,72px)}
-.reach{display:flex;flex-direction:column;align-items:flex-start;gap:22px;font-family:var(--serif);font-size:clamp(1.5rem,3.6vw,3.2rem);line-height:1.2}
+.reach{display:flex;flex-direction:column;align-items:flex-start;gap:18px;font-family:var(--sans);font-weight:500;font-size:clamp(1.3rem,2.6vw,2.2rem);line-height:1.25;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
 footer{border-top:1px solid var(--line);padding:32px 0;font-size:.9rem;color:var(--ink);opacity:.75;background:rgba(14,22,27,.5)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 @media(max-width:1000px){.kanji{height:34vh;top:auto;bottom:4vh;opacity:.18}}
