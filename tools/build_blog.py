@@ -136,7 +136,7 @@ def listing(posts, topics, current, path):
     rows = "".join(
         f'<li><h2><a href="/blog/{p["slug"]}/">{esc(p["title"])}</a></h2>'
         f'<p>{esc(p.get("meta_description") or "")}</p><p class="meta">{meta_line(p)}</p></li>' for p in posts)
-    body = ('<h1>Blog</h1><p class="lede">Notes on data science and the other things we work on.</p>'
+    body = ('<h1>Blog</h1><p class="lede">Notes on scientific computing, data science, and the other things we work on.</p>'
             + (f'<div class="chips">{chips}</div><ul class="posts">{rows}</ul>' if posts
                else '<p class="lede">No posts yet. Check back soon.</p>'))
     title = "Blog | Kimura Scientific" if current == "All" else f"{current} | Kimura Scientific blog"
