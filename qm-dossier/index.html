@@ -32,34 +32,38 @@ nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1}
 .hero{max-width:66rem;margin:0 auto;padding:clamp(56px,10vh,120px) 24px clamp(40px,7vh,80px)}
 .kick{font-size:1.1rem;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.12em;color:var(--ink);opacity:.85;margin:0 0 22px}
 h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:500;text-wrap:balance}
-h1{font-size:clamp(2.6rem,6.6vw,5.4rem);line-height:1.04;letter-spacing:-.02em;margin:0;max-width:14ch}
-.lede{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.4;color:var(--ink);opacity:.92;max-width:34ch;margin:32px 0 40px}
+h1{font-size:clamp(2.6rem,6.6vw,5.4rem);line-height:1.04;letter-spacing:-.02em;margin:0;max-width:20ch}
+.lede{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.4;color:var(--ink);opacity:.92;max-width:56ch;margin:32px 0 40px}
 .btn{display:inline-block;background:var(--red);color:var(--ink);padding:16px 34px 18px;font:600 1.2rem/1 var(--body);font-variant-caps:all-small-caps;letter-spacing:.12em;text-decoration:none;border-radius:1px}
 .btn:hover{background:var(--ink);color:#1c2c33}
 .cta{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center}
-.wrap{max-width:46rem;margin:0 auto;padding:0 24px 6rem}
+.wrap{max-width:66rem;margin:0 auto;padding:0 24px 6rem;font-size:1.08em}
 h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.12;letter-spacing:-.015em;margin:4.2rem 0 1rem;padding-top:2.2rem;border-top:1px solid var(--line)}
 h3{font-size:1.4rem;line-height:1.25;margin:2rem 0 .4rem}
 p{margin:.8rem 0}
 strong,b{color:var(--ink);font-weight:600}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78em;background:var(--panel);padding:.12em .4em;border-radius:3px;color:var(--ink)}
 ul{padding-left:1.25rem}li{margin:.45rem 0}
+.wrap>ul{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 3.5rem}.wrap>ul li{margin:0}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}.figs figure{margin:1rem 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:1.2rem 1.5rem;margin:1.4rem 0}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.6rem 0}
-.price{border:1px solid var(--line);border-radius:2px;padding:1.4rem 1.3rem 1.2rem;background:var(--panel)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin:1.6rem 0}
+.price{border:1px solid var(--line);border-radius:2px;padding:2rem 1.8rem 1.8rem;background:var(--panel)}
 .price.main{border-color:var(--red);box-shadow:inset 0 3px 0 var(--red)}
-.price b{display:block;font-family:var(--serif);font-weight:500;font-size:3rem;line-height:1;margin:.5rem 0 .6rem;letter-spacing:-.02em}
+.price b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(3rem,5vw,4.4rem);line-height:1;margin:.7rem 0 .8rem;letter-spacing:-.02em}
 .price .who{font-size:1.05rem;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--ink)}
 .price .note{font-size:.95em;opacity:.9}
 table{border-collapse:collapse;width:100%;margin:1rem 0}
-th{text-align:left;font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.3;color:var(--ink);padding:1rem 1.4rem 1rem 0;vertical-align:top;width:34%;border-bottom:1px solid var(--line)}
+th{text-align:left;font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.3;color:var(--ink);padding:1rem 1.4rem 1rem 0;vertical-align:top;width:30%;font-size:1.25rem;border-bottom:1px solid var(--line)}
 td{border-bottom:1px solid var(--line);padding:1rem 0;vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:0}
 figure{margin:1.8rem 0;padding:0}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:2px}
 figcaption{font-size:.95em;opacity:.9;margin-top:.7rem}
 footer{border-top:1px solid var(--line);background:rgba(14,22,27,.5);padding:32px 24px 38px;font-size:1.1rem;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--ink)}
 footer div{max-width:66rem;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;opacity:.9}
 footer a{text-decoration:none}
+@media(max-width:820px){.wrap>ul,.figs,.prices{grid-template-columns:1fr}}
 @media(max-width:640px){nav a:not(.keep){display:none}th,td{display:block;width:auto;padding-right:0}th{border-bottom:0;padding-bottom:.2rem}td{padding-top:0}.brand{font-size:1.05rem}}
 </style>
 </head>
@@ -113,6 +117,7 @@ population. It says the set cannot be conformers of one molecule, and why.</td><
 </table>
 
 <h2>What you actually send</h2>
+<div class="figs">
 <figure>
   <img src="report-example.png" alt="A QM Dossier report: title, client, a summary naming the reference conformer and the temperature, two warnings in red, a methods section, a results table with G, delta-G and populations, and a section headed 'Everything that was read is in this report'.">
   <figcaption>A report built from three real calculations. The client named on it is made up. The two red paragraphs are
@@ -123,6 +128,7 @@ population. It says the set cannot be conformers of one molecule, and why.</td><
   <figcaption>The appendix. Every number, the line it came from, and that line quoted.
   This is the part the license unlocks.</figcaption>
 </figure>
+</div>
 
 <h2>It checks out against chemistry</h2>
 <p>Given three real Psi4 jobs on n-butane, QM Dossier returns
