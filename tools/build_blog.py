@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://kimurascientific.com"
 API = "https://api.heycatch.ai/v1/articles"
 FEED_TOPIC = "Interview prep"          # topic for every HeyCatch article
+FEED_HOME = "https://knowyourlines.vercel.app/blog/"   # the original copy; search engines are pointed there
 FEED_NOTE = ('This article comes from <a href="https://knowyourlines.vercel.app">Know Your Lines</a>, '
              'our interview practice tool.')
 esc = html.escape
@@ -54,7 +55,7 @@ def feed_posts():
     out = []
     for it in items:
         a = get(f"{API}/{urllib.parse.quote(it['slug'], safe='')}?{q}").get("article", {})
-        out.append(dict(it, **a, topic=FEED_TOPIC, note=FEED_NOTE))
+        out.append(dict(it, **a, topic=FEED_TOPIC, note=FEED_NOTE, canonical=FEED_HOME + it["slug"]))
     return out
 
 
@@ -88,7 +89,8 @@ def clean(body):
     return re.sub(r"(?is)<h1\b.*?</h1>", "", body, count=1)
 
 
-def page(title, desc, path, body, head=""):
+def page(title, desc, path, body, head="", canonical=None):
+    canonical = canonical or SITE + path
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,7 +98,7 @@ def page(title, desc, path, body, head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{SITE}{path}">
+<link rel="canonical" href="{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{path}">
@@ -164,7 +166,7 @@ def main():
     for p in posts:
         path = f"/blog/{p['slug']}/"
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
-              "description": p.get("meta_description") or "", "mainEntityOfPage": SITE + path,
+              "description": p.get("meta_description") or "", "mainEntityOfPage": p.get("canonical") or SITE + path,
               "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": SITE}}
         if p["date"]:
             ld["datePublished"] = p["date"].isoformat()
@@ -175,9 +177,9 @@ def main():
                 f'<p class="meta">{meta_line(p)}</p><div class="body">{clean(p.get("content_html"))}</div>{note}</article>')
         (out / p["slug"]).mkdir()
         (out / p["slug"] / "index.html").write_text(
-            page(f'{p["title"]} | Kimura Scientific', p.get("meta_description") or p["title"], path, body, head))
+            page(f'{p["title"]} | Kimura Scientific', p.get("meta_description") or p["title"], path, body, head, p.get("canonical")))
 
-    urls = ["/", "/blog/"] + [f"/blog/topic/{slugify(t)}/" for t in topics] + [f"/blog/{p['slug']}/" for p in posts]
+    urls = ["/", "/blog/"] + [f"/blog/topic/{slugify(t)}/" for t in topics] + [f"/blog/{p['slug']}/" for p in posts if not p.get("canonical")]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
