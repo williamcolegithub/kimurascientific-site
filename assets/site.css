@@ -16,6 +16,7 @@ nav{display:flex;gap:26px;font-size:.95rem}
 nav a{color:var(--text);text-decoration:none;padding:8px 0}
 nav a:hover{color:var(--accent)}
 .hero{padding:clamp(72px,12vw,144px) 0 clamp(64px,10vw,120px)}
+.hero .proof{font-size:.95rem;font-weight:600;color:var(--accent);margin:0 0 18px;max-width:none}
 .hero p{font-size:1.2rem;max-width:56ch;margin:26px 0 34px}
 .actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:13px 22px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
