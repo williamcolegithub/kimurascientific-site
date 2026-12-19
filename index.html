@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kimura Scientific | Scientific computing, cheminformatics, and data science</title>
-<meta name="description" content="Kimura Scientific is a scientific computing, cheminformatics, and data science firm in Baltimore. We work in research, healthcare, government, and industry.">
+<meta name="description" content="Kimura Scientific is a scientific computing, cheminformatics, and data science firm in the Washington, DC area. We work in research, healthcare, government, and industry.">
 <link rel="canonical" href="https://kimurascientific.com/">
 <meta property="og:title" content="Kimura Scientific">
-<meta property="og:description" content="A scientific computing, cheminformatics, and data science firm based in Baltimore.">
+<meta property="og:description" content="A scientific computing, cheminformatics, and data science firm in the Washington, DC area.">
 <meta property="og:url" content="https://kimurascientific.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#22363d">
@@ -36,31 +36,30 @@
 </dl>
 </div></section>
 
-<section id="services" class="chapter"><div class="wrap">
-<div class="label"><h2>What we do</h2><span>07 practices</span></div>
-<div class="beat" data-shape="1"><span class="n">01</span><h3>Scientific computing</h3><p>Research software. Large-scale computation.</p></div>
-<div class="beat" data-shape="2"><span class="n">02</span><h3>Cheminformatics</h3><p>Chemical structure data. Our roots at NIH.</p></div>
-<div class="beat" data-shape="3"><span class="n">03</span><h3>Data engineering</h3><p>Pipelines and cloud that hold at scale.</p></div>
-<div class="beat" data-shape="4"><span class="n">04</span><h3>Modeling and analysis</h3><p>Statistical and machine learning models.</p></div>
-<div class="beat" data-shape="5"><span class="n">05</span><h3>Text, speech, and documents</h3><p>Records and audio into structured data.</p></div>
-<div class="beat" data-shape="6"><span class="n">06</span><h3>Evaluation</h3><p>Measured before and after every change.</p></div>
-<div class="beat" data-shape="7"><span class="n">07</span><h3>Production systems</h3><p>From prototype to running in production.</p></div>
+<section id="services" class="chapter" data-shape="1"><div class="wrap">
+<h2 class="sr">What we do</h2>
+<ul class="core">
+<li>Scientific computing</li>
+<li>Cheminformatics</li>
+<li>Data engineering</li>
+<li>Modeling <span>&amp;</span> evaluation</li>
+</ul>
 </div></section>
 
 <section id="process" class="chapter" data-shape="8"><div class="wrap">
-<div class="label"><h2>How we work</h2><span>03 steps</span></div>
+<h2 class="sr">How we work</h2>
 <ol class="steps">
-<li class="beat"><span class="n">01</span><h3>Start with the problem</h3></li>
-<li class="beat"><span class="n">02</span><h3>Written scope and price</h3></li>
-<li class="beat"><span class="n">03</span><h3>Build and measure</h3></li>
+<li><span class="n">1</span>Start with the problem</li>
+<li><span class="n">2</span>Written scope and price</li>
+<li><span class="n">3</span>Build and measure</li>
 </ol>
 </div></section>
 
 <section id="team" class="chapter" data-shape="10"><div class="wrap">
-<div class="label"><h2>Who you'd work with</h2><span>Senior team</span></div>
-<div class="beat person"><img src="assets/will.jpg" alt="" width="120" height="120"><div><h3>Will Cole</h3><p>NIH chemistry data science &middot; Federal cloud</p><a href="https://www.linkedin.com/in/williamtimothycole/" aria-label="Will Cole on LinkedIn">LinkedIn</a></div></div>
-<div class="beat person"><img src="assets/mihir.jpg" alt="" width="120" height="120"><div><h3>Mihir Thakur</h3><p>AWS cloud &middot; Databases &middot; Scale</p><a href="https://www.linkedin.com/in/mihir-thakur-985479182/" aria-label="Mihir Thakur on LinkedIn">LinkedIn</a></div></div>
-<div class="beat person"><img src="assets/elliot.jpg" alt="" width="120" height="120"><div><h3>Elliot Tower</h3><p>Evaluation &middot; Language and speech models</p><a href="https://www.linkedin.com/in/elliot-tower/" aria-label="Elliot Tower on LinkedIn">LinkedIn</a></div></div>
+<h2 class="sr">Team</h2>
+<div class="person"><img src="assets/will.jpg" alt="" width="120" height="120"><div><h3>Will Cole</h3><p>NIH chemistry data science &middot; Federal cloud</p></div></div>
+<div class="person"><img src="assets/mihir.jpg" alt="" width="120" height="120"><div><h3>Mihir Thakur</h3><p>AWS cloud &middot; Databases &middot; Scale</p></div></div>
+<div class="person"><img src="assets/elliot.jpg" alt="" width="120" height="120"><div><h3>Elliot Tower</h3><p>Evaluation &middot; Language and speech models</p></div></div>
 </div></section>
 
 <section id="contact" class="chapter" data-shape="9"><div class="wrap"><img class="kanji" src="/assets/kimura-mark.png" alt="Kimura, written in brush characters" width="437" height="900" loading="lazy"><div class="contact">
@@ -76,7 +75,7 @@
 </form>
 </div></div></section>
 </main>
-<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Baltimore, Maryland</span></div></footer>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
 <script>
 document.documentElement.classList.add('js');
 // The menu highlights whichever section is at the middle of the screen.
@@ -86,9 +85,6 @@ const themes=new IntersectionObserver(es=>es.forEach(e=>{
   links.forEach(a=>a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 }),{rootMargin:'-50% 0px -50% 0px'});
 document.querySelectorAll('main > section').forEach(el=>themes.observe(el));
-// Each line comes into focus as it nears the middle and fades as it leaves.
-const beats=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-22% 0px -22% 0px'});
-document.querySelectorAll('.beat').forEach(el=>beats.observe(el));
 const bar=document.getElementById('bar');
 
 // Background: ink dropped into water. A new drop falls each time you reach a new part of the page.
@@ -115,7 +111,7 @@ const bar=document.getElementById('bar');
     f++};
   const loop=()=>{step();if(f%520==0){const[x,y]=spot(f/520+3);drop(x,y,150,f/520&1)}raf=requestAnimationFrame(loop)};
   const zone=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const k=+e.target.dataset.shape;if(k==last)return;last=k;
-    const[x,y]=spot(k);drop(x,y,420,k&1);if(still||first){first=0;for(let i=0;i<300;i++)step()}}),{rootMargin:'-50% 0px -50% 0px'});
+    const[x,y]=spot(k);drop(x,y,420,k&1);if(first){first=0;drop(...spot(4),300,1);drop(...spot(7),300,0)}if(still||!f)for(let i=0;i<420;i++)step()}),{rootMargin:'-50% 0px -50% 0px'});
   size();addEventListener('resize',size);
   document.querySelectorAll('[data-shape]').forEach(el=>zone.observe(el));
   if(!still){raf=requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(loop)})}

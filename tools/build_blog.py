@@ -118,7 +118,7 @@ def page(title, desc, path, body, head="", canonical=None):
 <main class="page"><div class="wrap">
 {body}
 </div></main>
-<footer><div class="wrap"><span>&copy; {datetime.now().year} Kimura Consulting LLC</span><span>Baltimore, Maryland</span></div></footer>
+<footer><div class="wrap"><span>&copy; {datetime.now().year} Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
 </body>
 </html>
 """
