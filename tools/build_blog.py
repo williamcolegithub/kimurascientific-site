@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds /blog from the HeyCatch article feed plus the files in posts/.
+"""Builds /blog from the files in posts/. HeyCatch articles get redirect pages to the Know Your Lines blog.
 
 Run: HEYCATCH_API_KEY=... python3 tools/build_blog.py
 Everything under blog/ and sitemap.xml is generated. Do not edit them by hand.
@@ -72,7 +72,9 @@ def local_posts():
         meta = json.loads(m.group(1))
         out.append({"slug": f.stem, "title": meta["title"], "topic": meta["topic"],
                     "published_at": meta["date"], "meta_description": meta.get("description", ""),
-                    "content_html": text[m.end():]})
+                    "content_html": text[m.end():],
+                    # A post that responds to someone else's work names it here.
+                    "source": {k[7:]: meta[k] for k in meta if k.startswith("source_")} or None})
     return out
 
 
@@ -126,6 +128,22 @@ def page(title, desc, path, body, head="", canonical=None):
 """
 
 
+def nice(d):
+    try:
+        d = datetime.fromisoformat(d)
+        return f"{d:%B} {d.day}, {d.year}"
+    except (TypeError, ValueError):
+        return ""
+
+
+def source_line(p, link=True):
+    src = p.get("source")
+    if not src:
+        return ""
+    title = f'<a href="{esc(src["url"])}">{esc(src["title"])}</a>' if link else esc(src["title"])
+    return f'On {title}, {esc(src["org"])}, {nice(src.get("date"))}'
+
+
 def meta_line(p):
     bits = []
     if p["date"]:
@@ -142,7 +160,9 @@ def listing(posts, topics, current, path):
         for name, href in [("All", "/blog/")] + [(t, f"/blog/topic/{slugify(t)}/") for t in topics])
     rows = "".join(
         f'<li><h2><a href="/blog/{p["slug"]}/">{esc(p["title"])}</a></h2>'
-        f'<p>{esc(p.get("meta_description") or "")}</p><p class="meta">{meta_line(p)}</p></li>' for p in posts)
+        f'<p>{esc(p.get("meta_description") or "")}</p>'
+        + (f'<p class="src">{source_line(p, link=False)}</p>' if p.get("source") else "")
+        + f'<p class="meta">{meta_line(p)}</p></li>' for p in posts)
     body = ('<h1>Blog</h1><p class="lede">Notes on scientific computing, data science, and the other things we work on.</p>'
             + (f'<div class="chips">{chips}</div><ul class="posts">{rows}</ul>' if posts
                else '<p class="lede">No posts yet. Check back soon.</p>'))
@@ -151,7 +171,9 @@ def listing(posts, topics, current, path):
 
 
 def main():
-    posts = feed_posts() + local_posts()
+    # HeyCatch articles live on the Know Your Lines blog. Here each one is only a redirect to it.
+    feed = feed_posts()
+    posts = local_posts()
     seen = set()
     for p in posts:
         p["slug"] = slugify(p["slug"])
@@ -159,7 +181,9 @@ def main():
             sys.exit(f"Two posts share the address '{p['slug']}', or it is not usable.")
         seen.add(p["slug"])
         p["date"] = when(p)
-    posts.sort(key=lambda p: p["date"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
+    # Newest first. Posts published the same day fall in order of the work they respond to.
+    posts.sort(key=lambda p: ((p["date"] or datetime.min.replace(tzinfo=timezone.utc)).date().isoformat(),
+                              (p.get("source") or {}).get("date", "")), reverse=True)
     topics = sorted({p["topic"] for p in posts})
 
     out = ROOT / "blog"
@@ -177,14 +201,41 @@ def main():
               "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": SITE}}
         if p["date"]:
             ld["datePublished"] = p["date"].isoformat()
+        src = p.get("source")
+        if src:
+            # Tells search engines which outside work this post discusses.
+            ref = {"@type": "Article", "headline": src["title"], "url": src["url"],
+                   "publisher": {"@type": "Organization", "name": src["org"]}}
+            if src.get("date"):
+                ref["datePublished"] = src["date"]
+            ld["isBasedOn"] = ref
+            ld["citation"] = ref
+            ld["mentions"] = {"@type": "Organization", "name": src["org"]}
+        ld["articleSection"] = p["topic"]
+        more = [q for q in posts if q is not p and q["topic"] == p["topic"]][:3]
+        related = ('<nav class="more" aria-label="Related posts"><h2>More on ' + esc(p["topic"].lower()) + '</h2><ul>'
+                   + "".join(f'<li><a href="/blog/{q["slug"]}/">{esc(q["title"])}</a></li>' for q in more)
+                   + '</ul></nav>') if more else ""
+        srcp = f'<p class="src">{source_line(p)}</p>' if src else ""
         head = '<meta property="og:type" content="article">\n<script type="application/ld+json">' \
                + json.dumps(ld).replace("</", "<\\/") + "</script>\n"
         note = f'<p class="note">{p["note"]}</p>' if p.get("note") else ""
         body = (f'<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>{esc(p["title"])}</h1>'
-                f'<p class="meta">{meta_line(p)}</p><div class="body">{clean(p.get("content_html"))}</div>{note}</article>')
+                f'{srcp}<p class="meta">{meta_line(p)}</p><div class="body">{clean(p.get("content_html"))}</div>{note}{related}</article>')
         (out / p["slug"]).mkdir()
         (out / p["slug"] / "index.html").write_text(
             page(f'{p["title"]} | Kimura Scientific', p.get("meta_description") or p["title"], path, body, head, p.get("canonical")))
+
+    for p in feed:
+        slug = slugify(p["slug"])
+        if not slug or slug in seen:
+            continue
+        dest = esc(FEED_HOME + slug, quote=True)
+        (out / slug).mkdir()
+        (out / slug / "index.html").write_text(
+            f'<!doctype html><html><head><meta charset="utf-8"><title>Moved</title>'
+            f'<link rel="canonical" href="{dest}"><meta http-equiv="refresh" content="0; url={dest}">'
+            f'</head><body><p><a href="{dest}">This article moved to the Know Your Lines blog.</a></p></body></html>')
 
     urls = ["/", "/blog/"] + [f"/blog/topic/{slugify(t)}/" for t in topics] + [f"/blog/{p['slug']}/" for p in posts if not p.get("canonical")]
     (ROOT / "sitemap.xml").write_text(
