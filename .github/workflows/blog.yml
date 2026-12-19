@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["posts/**", "tools/**"]
+    paths: ["posts/**", "tools/**", "assets/site.css"]
 permissions:
   contents: write
 concurrency: blog
@@ -22,7 +22,7 @@ jobs:
           HEYCATCH_API_KEY: ${{ secrets.HEYCATCH_API_KEY }}
       - name: Commit if the blog changed
         run: |
-          git add -A blog sitemap.xml
+          git add -A blog sitemap.xml index.html
           if ! git diff --cached --quiet; then
             git -c user.name="William Cole" -c user.email="130183103+williamcolegithub@users.noreply.github.com" commit -m "Update the blog"
             git push

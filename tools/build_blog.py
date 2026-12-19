@@ -4,7 +4,7 @@
 Run: HEYCATCH_API_KEY=... python3 tools/build_blog.py
 Everything under blog/ and sitemap.xml is generated. Do not edit them by hand.
 """
-import html, json, os, re, shutil, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, html, json, os, re, shutil, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,6 +16,8 @@ FEED_HOME = "https://knowyourlines.vercel.app/blog/"   # the original copy; sear
 FEED_NOTE = ('This article comes from <a href="https://knowyourlines.vercel.app">Know Your Lines</a>, '
              'our interview practice tool.')
 esc = html.escape
+# Changes whenever the stylesheet does, so browsers never pair a new page with an old stylesheet.
+CSS_V = hashlib.md5((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
 
 
 def slugify(s):
@@ -108,7 +110,7 @@ def page(title, desc, path, body, head="", canonical=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 {head}</head>
 <body>
 <header><div class="wrap">
@@ -188,6 +190,8 @@ def main():
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    home = ROOT / "index.html"
+    home.write_text(re.sub(r'/assets/site\.css(\?v=\w+)?"', f'/assets/site.css?v={CSS_V}"', home.read_text()))
     print(f"Built {len(posts)} posts in {len(topics)} topics.")
 
 
