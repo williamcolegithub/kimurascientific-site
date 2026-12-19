@@ -96,6 +96,8 @@ def page(title, desc, path, body, head="", canonical=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1d2a">
+<meta name="color-scheme" content="dark">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
@@ -103,11 +105,14 @@ def page(title, desc, path, body, head="", canonical=None):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {head}</head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="/">Kimura Scientific</a>
+<a class="brand" href="/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 3 27.3 9.5v13L16 29 4.7 22.5v-13z"/><path d="M16 3v8.5M27.3 22.5 20 18.3M4.7 22.5 12 18.3" opacity=".55"/><circle cx="16" cy="16" r="4.6"/></svg>Kimura Scientific</a>
 <nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
 </div></header>
 <main class="page"><div class="wrap">

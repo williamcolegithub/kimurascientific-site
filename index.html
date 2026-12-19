@@ -10,48 +10,61 @@
 <meta property="og:description" content="A scientific computing, cheminformatics, and data science firm based in Baltimore.">
 <meta property="og:url" content="https://kimurascientific.com/">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1d2a">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<canvas id="field" aria-hidden="true"></canvas>
 <header><div class="wrap">
-<a class="brand" href="#top">Kimura Scientific</a>
+<a class="brand" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 3 27.3 9.5v13L16 29 4.7 22.5v-13z"/><path d="M16 3v8.5M27.3 22.5 20 18.3M4.7 22.5 12 18.3" opacity=".55"/><circle cx="16" cy="16" r="4.6"/></svg>Kimura Scientific</a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#process">Process</a><a href="#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="#contact">Contact</a></nav>
 </div><div class="bar" id="bar"></div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
-<p class="proof">A scientific computing firm with $3 million in annual recurring revenue</p>
-<h1>Scientific computing and data science</h1>
-<p>We build the software, models, and data systems behind technical work, including cheminformatics, in research, healthcare, government, and industry. A small senior team does the work, from the first analysis to the system running in production.</p>
+<p class="proof">Scientific computing &middot; Cheminformatics &middot; Data science</p>
+<h1>Scientific computing <em>and</em> data science</h1>
+<p class="lede">We build the software, models, and data systems behind technical work, including cheminformatics, in research, healthcare, government, and industry. A small senior team does the work, from the first analysis to the system running in production.</p>
 <div class="actions"><a class="btn" href="#contact">Talk to us</a><a href="https://calendar.app.google/wSuGQT5yDA2UqEXb6">Or book a 15-minute call</a></div>
+<dl class="facts">
+<div><dt>Revenue</dt><dd>$3 million a year, recurring</dd></div>
+<div><dt>Fields</dt><dd>Research, healthcare, government, industry</dd></div>
+<div><dt>Roots</dt><dd>Chemistry data science at NIH</dd></div>
+<div><dt>Based in</dt><dd>Baltimore, Maryland</dd></div>
+</dl>
 </div></section>
 
 <section id="services" class="chapter"><div class="wrap">
-<div class="label"><h2>What we do</h2></div>
-<div class="beat"><h3>Scientific computing</h3><p>Research software and large-scale computation on scientific data.</p></div>
-<div class="beat"><h3>Cheminformatics</h3><p>Software, databases, and models for chemical structure data. This is where we started, doing chemistry data science at NIH.</p></div>
-<div class="beat"><h3>Data engineering</h3><p>Pipelines, databases, and cloud infrastructure that hold up at scale, including in federal cloud environments.</p></div>
-<div class="beat"><h3>Modeling and analysis</h3><p>Statistical and machine learning models for scientific, operational, and business data.</p></div>
-<div class="beat"><h3>Text, speech, and documents</h3><p>Turn documents, records, and audio into structured data you can search and analyze.</p></div>
-<div class="beat"><h3>Evaluation</h3><p>Benchmarks and tests that show how well a model or system works, before and after every change.</p></div>
-<div class="beat"><h3>Production systems</h3><p>We take work from prototype to production and connect it to the systems you already run.</p></div>
+<div class="label"><h2>What we do</h2><span>07 practices</span></div>
+<div class="beat"><span class="n">01</span><h3>Scientific computing</h3><p>Research software and large-scale computation on scientific data.</p></div>
+<div class="beat"><span class="n">02</span><h3>Cheminformatics</h3><p>Software, databases, and models for chemical structure data. This is where we started, doing chemistry data science at NIH.</p></div>
+<div class="beat"><span class="n">03</span><h3>Data engineering</h3><p>Pipelines, databases, and cloud infrastructure that hold up at scale, including in federal cloud environments.</p></div>
+<div class="beat"><span class="n">04</span><h3>Modeling and analysis</h3><p>Statistical and machine learning models for scientific, operational, and business data.</p></div>
+<div class="beat"><span class="n">05</span><h3>Text, speech, and documents</h3><p>Turn documents, records, and audio into structured data you can search and analyze.</p></div>
+<div class="beat"><span class="n">06</span><h3>Evaluation</h3><p>Benchmarks and tests that show how well a model or system works, before and after every change.</p></div>
+<div class="beat"><span class="n">07</span><h3>Production systems</h3><p>We take work from prototype to production and connect it to the systems you already run.</p></div>
 </div></section>
 
 <section id="process" class="chapter"><div class="wrap">
-<div class="label"><h2>How we work</h2></div>
-<div class="beat"><h3><span class="n">01</span>Start with the problem</h3><p>We look at your data and how the work gets done now. If we're not the right fit, we'll say so.</p></div>
-<div class="beat"><h3><span class="n">02</span>Written scope and price</h3><p>You get both before any work begins.</p></div>
-<div class="beat"><h3><span class="n">03</span>Build and measure</h3><p>We measure results against real data before anything goes live, and again when we change it.</p></div>
+<div class="label"><h2>How we work</h2><span>03 steps</span></div>
+<div class="beat"><span class="n">01</span><h3>Start with the problem</h3><p>We look at your data and how the work gets done now. If we're not the right fit, we'll say so.</p></div>
+<div class="beat"><span class="n">02</span><h3>Written scope and price</h3><p>You get both before any work begins.</p></div>
+<div class="beat"><span class="n">03</span><h3>Build and measure</h3><p>We measure results against real data before anything goes live, and again when we change it.</p></div>
 </div></section>
 
 <section id="team" class="chapter"><div class="wrap">
-<div class="label"><h2>Who you'd work with</h2></div>
+<div class="label"><h2>Who you'd work with</h2><span>Senior team</span></div>
 <div class="beat person"><img src="assets/will.jpg" alt="" width="84" height="84"><div><h3>Will Cole</h3><p>Chemistry data science at NIH and federal cloud systems. Speech and text systems and workflow automation.</p><a href="https://www.linkedin.com/in/williamtimothycole/" aria-label="Will Cole on LinkedIn">LinkedIn</a></div></div>
 <div class="beat person"><img src="assets/mihir.jpg" alt="" width="84" height="84"><div><h3>Mihir Thakur</h3><p>AWS cloud, databases, and taking systems from prototype to production.</p><a href="https://www.linkedin.com/in/mihir-thakur-985479182/" aria-label="Mihir Thakur on LinkedIn">LinkedIn</a></div></div>
 <div class="beat person"><img src="assets/elliot.jpg" alt="" width="84" height="84"><div><h3>Elliot Tower</h3><p>Evaluation benchmarks, language and speech models, and open-source machine learning tools.</p><a href="https://www.linkedin.com/in/elliot-tower/" aria-label="Elliot Tower on LinkedIn">LinkedIn</a></div></div>
 </div></section>
 
 <section id="contact" class="chapter"><div class="wrap"><div class="contact">
+<p class="eyebrow" style="margin-bottom:28px">Contact</p>
 <h2 class="big">Talk to us</h2>
 <p>Call or text Will at <a href="tel:+14108261065">(410) 826-1065</a>.</p>
 <p><a href="https://calendar.app.google/wSuGQT5yDA2UqEXb6">Pick a time to talk</a></p>
@@ -79,6 +92,37 @@ document.querySelectorAll('main > section').forEach(el=>themes.observe(el));
 const beats=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-22% 0px -22% 0px'});
 document.querySelectorAll('.beat').forEach(el=>beats.observe(el));
 const bar=document.getElementById('bar');
+
+// Background figure: a cage of linked points, like a molecule, that turns and opens up as you scroll.
+(()=>{
+  const cv=document.getElementById('field'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const N=92,P=[],E=[];
+  for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;P.push([Math.cos(a)*r,y,Math.sin(a)*r])}
+  P.forEach((p,i)=>{P.map((q,j)=>[(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2,j]).sort((a,b)=>a[0]-b[0]).slice(1,4).forEach(([,j])=>{if(!E.some(e=>e[0]==j&&e[1]==i))E.push([i,j])})});
+  const near=(A,k)=>{const O=[];A.forEach((p,i)=>{A.map((q,j)=>[(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2,j]).sort((a,b)=>a[0]-b[0]).slice(1,k+1).forEach(([,j])=>{if(!O.some(e=>e[0]==j&&e[1]==i))O.push([i,j])})});return O};
+  const C=[];for(let i=0;i<24;i++){const y=1-2*(i+.5)/24,r=Math.sqrt(1-y*y),a=i*2.399963;C.push([Math.cos(a)*r*.42,y*.42,Math.sin(a)*r*.42])}
+  const Ec=near(C,3);
+  let W,H,D,t=0,raf;
+  const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D};
+  const draw=()=>{
+    const h=document.documentElement,s=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+    const wide=W>860,R=(wide?Math.min(W*.27,H*.44):W*.55)*(1+s*.55),cx=wide?W*(.76-s*.06):W*.62,cy=H*(wide?.47:.36)+s*H*.12;
+    const ay=t*.00011+s*4.2,ax=.42+s*1.1,fade=wide?1-Math.min(s*6,1)*.62:1;
+    const proj=(p,k)=>{let[x,y,z]=p;x*=k;y*=k;z*=k;const x1=x*Math.cos(ay)+z*Math.sin(ay),z1=z*Math.cos(ay)-x*Math.sin(ay),y1=y*Math.cos(ax)-z1*Math.sin(ax),z2=z1*Math.cos(ax)+y*Math.sin(ax),f=2.6/(2.6+z2);return[cx+x1*R*f,cy+y1*R*f,z2]};
+    const Q=P.map(p=>proj(p,1)),Qc=C.map(p=>proj(p,1+s*.9));
+    g.lineWidth=1;
+    E.forEach(([i,j])=>{const a=Q[i],b=Q[j],d=(1-(a[2]+b[2])/2)/2;g.strokeStyle=`rgba(143,214,234,${(.05+d*.34)*fade})`;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()});
+    Ec.forEach(([i,j])=>{const a=Qc[i],b=Qc[j];g.strokeStyle=`rgba(255,255,255,${.14*fade})`;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()});
+    Q.forEach((a,i)=>{const d=(1-a[2])/2,big=i%9==0;g.fillStyle=`rgba(${big?'255,255,255':'143,214,234'},${(.18+d*.75)*fade})`;g.beginPath();g.arc(a[0],a[1],(big?2.6:1.3)*(.6+d*.8),0,7);g.fill();
+      if(big&&d>.5){g.fillStyle=`rgba(143,214,234,${.10*fade})`;g.beginPath();g.arc(a[0],a[1],9,0,7);g.fill()}});
+    Qc.forEach(a=>{g.fillStyle=`rgba(255,255,255,${.5*fade})`;g.beginPath();g.arc(a[0],a[1],1.4,0,7);g.fill()});
+  };
+  const loop=ts=>{t=ts;draw();raf=requestAnimationFrame(loop)};
+  size();addEventListener('resize',()=>{size();draw()});
+  if(still){draw();addEventListener('scroll',draw,{passive:true})}
+  else{raf=requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(loop)})}
+})();
 addEventListener('scroll',()=>{const h=document.documentElement;bar.style.transform='scaleX('+h.scrollTop/(h.scrollHeight-h.clientHeight||1)+')'},{passive:true});
 
 const form=document.getElementById('form'),status=document.getElementById('status');
