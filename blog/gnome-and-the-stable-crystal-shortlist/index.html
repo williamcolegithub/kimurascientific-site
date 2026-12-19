@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<title>GNoME and the long shortlist of stable crystals | Kimura Scientific</title>
+<meta name="description" content="DeepMind&#x27;s GNoME predicted 2.2 million new crystals and 380,000 stable candidates. Here is what that means for chemistry data work.">
+<link rel="canonical" href="https://kimurascientific.com/blog/gnome-and-the-stable-crystal-shortlist/">
+<meta property="og:title" content="GNoME and the long shortlist of stable crystals | Kimura Scientific">
+<meta property="og:description" content="DeepMind&#x27;s GNoME predicted 2.2 million new crystals and 380,000 stable candidates. Here is what that means for chemistry data work.">
+<meta property="og:url" content="https://kimurascientific.com/blog/gnome-and-the-stable-crystal-shortlist/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=96785bd0">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GNoME and the long shortlist of stable crystals", "description": "DeepMind's GNoME predicted 2.2 million new crystals and 380,000 stable candidates. Here is what that means for chemistry data work.", "mainEntityOfPage": "https://kimurascientific.com/blog/gnome-and-the-stable-crystal-shortlist/", "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": "https://kimurascientific.com"}, "datePublished": "2026-12-19T00:00:00+00:00", "isBasedOn": {"@type": "Article", "headline": "Millions of new materials discovered with deep learning", "url": "https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/", "publisher": {"@type": "Organization", "name": "Google DeepMind"}, "datePublished": "2023-11-29"}, "citation": {"@type": "Article", "headline": "Millions of new materials discovered with deep learning", "url": "https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/", "publisher": {"@type": "Organization", "name": "Google DeepMind"}, "datePublished": "2023-11-29"}, "mentions": {"@type": "Organization", "name": "Google DeepMind"}, "articleSection": "Scientific computing"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="19" height="40">Kimura Scientific</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
+</div></header>
+<main class="page"><div class="wrap">
+<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>GNoME and the long shortlist of stable crystals</h1><p class="src">On <a href="https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/">Millions of new materials discovered with deep learning</a>, Google DeepMind, November 29, 2023</p><p class="meta"><a href="/blog/topic/scientific-computing/">Scientific computing</a></p><div class="body">
+<p>In November 2023 Google DeepMind described a graph neural network called GNoME in a post titled <a href="https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/">Millions of new materials discovered with deep learning</a>. The model predicts whether a crystal structure is stable. They ran it over 2.2 million new crystal structures and called out 380,000 as the most stable, meaning those sit on the convex hull and would not decompose into lower energy mixtures. Before this, about 20,000 experimentally known crystals were computationally stable, and earlier computational work pushed that to 48,000. GNoME brings the count to 421,000. The pipeline generates candidates two ways, one by modifying known structures and one from more random compositions, then checks them with density functional theory and feeds the results back into training. The data and code are posted in a <a href="https://github.com/google-deepmind/materials_discovery">public repository</a>.</p>
+<h2>What it changes for materials and chemistry data work</h2>
+<p>The useful part is not the headline number. It is that someone published a large, consistently generated set of structures with energies attached. If you build screening pipelines, you now have a much bigger starting pool for filters on composition, dimensionality, or conductivity. The post calls out 52,000 layered graphene-like compounds against roughly 1,000 known before, and 528 candidate lithium-ion conductors, which they say is 25 times more than an earlier study.</p>
+<p>The other change is to how the screening stage gets budgeted. They report that on the MatBench Discovery benchmark the hit rate for stability prediction went from about 50 percent to 80 percent, and that efficiency went from under 10 percent to over 80 percent. If a cheap model gets that much better at picking which structures deserve a density functional theory run, the expensive part of the pipeline shrinks. We think that is the practical result worth planning around.</p>
+<h2>What to check before you build on it</h2>
+<p>Stability here is computed, not measured. Every number comes out of density functional theory, so it carries whatever functional and settings they used. Check those against your own reference data before you merge their energies with yours, because mixed conventions in a convex hull will quietly produce wrong answers.</p>
+<p>Second, outside researchers made 736 of the predicted structures in a lab. That is real, and it is a small slice of 380,000. A separate paper with Berkeley Lab describes an autonomous lab that produced more than 41 new materials. Treat the rest as a queue, not as results.</p>
+<p>Third, stable does not mean you can make it, and it says nothing about cost, toxicity, or whether the precursors exist. If you are handing a shortlist to a synthesis group, add those filters yourself. The model never saw them.</p>
+</div><nav class="more" aria-label="Related posts"><h2>More on scientific computing</h2><ul><li><a href="/blog/ocelot-cat-qubit-error-correction/">Amazon&#x27;s Ocelot chip and the cost of quantum error correction</a></li><li><a href="/blog/aws-pcs-managed-slurm-for-research-clusters/">AWS Parallel Computing Service: Managed Slurm for Research Teams</a></li><li><a href="/blog/gromacs-across-three-regions-on-spot-gpus/">What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost</a></li></ul></nav></article>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
+</body>
+</html>

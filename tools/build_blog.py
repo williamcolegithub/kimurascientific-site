@@ -145,9 +145,8 @@ def source_line(p, link=True):
 
 
 def meta_line(p):
+    # No publish date on the page. A post about outside work shows that work's date instead.
     bits = []
-    if p["date"]:
-        bits.append(f'<time datetime="{p["date"]:%Y-%m-%d}">{p["date"]:%B} {p["date"].day}, {p["date"].year}</time>')
     bits.append(f'<a href="/blog/topic/{slugify(p["topic"])}/">{esc(p["topic"])}</a>')
     if p.get("read_time"):
         bits.append(f'{int(p["read_time"])} min read')
@@ -181,9 +180,9 @@ def main():
             sys.exit(f"Two posts share the address '{p['slug']}', or it is not usable.")
         seen.add(p["slug"])
         p["date"] = when(p)
-    # Newest first. Posts published the same day fall in order of the work they respond to.
-    posts.sort(key=lambda p: ((p["date"] or datetime.min.replace(tzinfo=timezone.utc)).date().isoformat(),
-                              (p.get("source") or {}).get("date", "")), reverse=True)
+    # Newest first, going by the date of the work a post responds to when it has one.
+    posts.sort(key=lambda p: (p.get("source") or {}).get("date") or (p["date"].date().isoformat() if p["date"] else ""),
+               reverse=True)
     topics = sorted({p["topic"] for p in posts})
 
     out = ROOT / "blog"

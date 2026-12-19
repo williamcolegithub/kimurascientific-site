@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<title>Chronos treats time series like text. Here is what that means | Kimura Scientific</title>
+<meta name="description" content="Amazon&#x27;s Chronos models forecast new time series without per-series training. What that changes for modeling teams and what to test first.">
+<link rel="canonical" href="https://kimurascientific.com/blog/chronos-pretrained-forecasting-models/">
+<meta property="og:title" content="Chronos treats time series like text. Here is what that means | Kimura Scientific">
+<meta property="og:description" content="Amazon&#x27;s Chronos models forecast new time series without per-series training. What that changes for modeling teams and what to test first.">
+<meta property="og:url" content="https://kimurascientific.com/blog/chronos-pretrained-forecasting-models/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=96785bd0">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Chronos treats time series like text. Here is what that means", "description": "Amazon's Chronos models forecast new time series without per-series training. What that changes for modeling teams and what to test first.", "mainEntityOfPage": "https://kimurascientific.com/blog/chronos-pretrained-forecasting-models/", "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": "https://kimurascientific.com"}, "datePublished": "2026-12-19T00:00:00+00:00", "isBasedOn": {"@type": "Article", "headline": "Adapting language model architectures for time series forecasting", "url": "https://www.amazon.science/blog/adapting-language-model-architectures-for-time-series-forecasting", "publisher": {"@type": "Organization", "name": "Amazon Science"}, "datePublished": "2024-03-18"}, "citation": {"@type": "Article", "headline": "Adapting language model architectures for time series forecasting", "url": "https://www.amazon.science/blog/adapting-language-model-architectures-for-time-series-forecasting", "publisher": {"@type": "Organization", "name": "Amazon Science"}, "datePublished": "2024-03-18"}, "mentions": {"@type": "Organization", "name": "Amazon Science"}, "articleSection": "Machine learning"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="19" height="40">Kimura Scientific</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
+</div></header>
+<main class="page"><div class="wrap">
+<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>Chronos treats time series like text. Here is what that means</h1><p class="src">On <a href="https://www.amazon.science/blog/adapting-language-model-architectures-for-time-series-forecasting">Adapting language model architectures for time series forecasting</a>, Amazon Science, March 18, 2024</p><p class="meta"><a href="/blog/topic/machine-learning/">Machine learning</a></p><div class="body">
+<p>In March 2024, Amazon researchers Abdul Fatir Ansari and Lorenzo Stella described Chronos, a family of pretrained forecasting models, in <a href="https://www.amazon.science/blog/adapting-language-model-architectures-for-time-series-forecasting">their post on adapting language model architectures for time series forecasting</a>. The idea is simple. They scale each series by its mean absolute value, then sort the values into a fixed set of evenly spaced bins. Each bin becomes a token. Then they train standard T5 language models on those tokens with the usual cross-entropy loss and no changes to the architecture. To forecast, the model samples tokens one step at a time and maps them back to numbers. They pretrained on public data, plus mixed real samples and synthetic series drawn from Gaussian processes. Across 42 datasets, they report that Chronos beat classical statistical methods and specialized deep learning models on held-out data. On data it never saw, it did about as well as models trained on that data, and sometimes better. The <a href="https://github.com/amazon-science/chronos-forecasting">code is open source</a>.</p>
+<h2>What it changes for modeling and telemetry work</h2>
+<p>Most forecasting setups mean one model per series or per family of series. That gets expensive when you have thousands of sensor channels, job queues or instrument logs. A model that forecasts reasonably well out of the box cuts that setup work. The authors make the same point about lower compute cost and simpler deployment.</p>
+<p>We think the most useful role is as a strong baseline. Before a team spends weeks tuning a custom model, it can run a pretrained model on the same backtest and see how much room is left. If the custom model can't clearly beat it, that tells you something.</p>
+<p>Sampling also gives you a spread of possible futures, not just one line. For capacity planning or alarm thresholds, that spread is often more useful than the point forecast.</p>
+<h2>What to check before you rely on it</h2>
+<ul>
+<li>Run your own backtest. The post reports wins across a broad benchmark but gives no metric values in the text. Your data may not look like their training data.</li>
+<li>Watch the binning. Scaling and fixed bins can lose detail on series with rare spikes, long flat stretches or values that jump far outside past range. Telemetry often has all three.</li>
+<li>Know what is missing. The authors list outside features and domain knowledge as future work. If your forecast depends on known drivers like schedules, temperature or planned load, a plain univariate model will not see them.</li>
+<li>Check cost at your scale. Sampling many paths one token at a time is not free when you forecast thousands of series often.</li>
+<li>Pin the model version. Pretrained weights change between releases, and a silent swap can shift every forecast downstream.</li>
+</ul>
+<p>Our view is that this is a sound, well-documented starting point. Treat it as a baseline to beat, and earn trust in it on your own data first.</p>
+</div><nav class="more" aria-label="Related posts"><h2>More on machine learning</h2><ul><li><a href="/blog/alphaevolve-and-the-cost-of-a-good-scoring-function/">AlphaEvolve and the cost of a good scoring function</a></li></ul></nav></article>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
+</body>
+</html>

@@ -23,7 +23,8 @@ Posts come from two places:
 
 A post that responds to outside work adds `source_org`, `source_title`, `source_url` and `source_date` to
 that first-line comment. The page then links to the original and marks it up for search engines.
-`date` is always the day we published. Never backdate it.
+`date` is always the day we published. Never backdate it. Pages do not show it. They show the date of
+the work being discussed.
 
 Each topic gets its own page at `/blog/topic/<topic>/`.
 

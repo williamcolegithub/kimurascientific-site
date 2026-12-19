@@ -2,4 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://kimurascientific.com/</loc></url>
 <url><loc>https://kimurascientific.com/blog/</loc></url>
+<url><loc>https://kimurascientific.com/blog/topic/cheminformatics/</loc></url>
+<url><loc>https://kimurascientific.com/blog/topic/machine-learning/</loc></url>
+<url><loc>https://kimurascientific.com/blog/topic/scientific-computing/</loc></url>
+<url><loc>https://kimurascientific.com/blog/tuned-language-model-molecular-property-prediction/</loc></url>
+<url><loc>https://kimurascientific.com/blog/alphaevolve-and-the-cost-of-a-good-scoring-function/</loc></url>
+<url><loc>https://kimurascientific.com/blog/ocelot-cat-qubit-error-correction/</loc></url>
+<url><loc>https://kimurascientific.com/blog/aws-pcs-managed-slurm-for-research-clusters/</loc></url>
+<url><loc>https://kimurascientific.com/blog/gromacs-across-three-regions-on-spot-gpus/</loc></url>
+<url><loc>https://kimurascientific.com/blog/gromacs-lammps-on-graviton3e-compiler-choices/</loc></url>
+<url><loc>https://kimurascientific.com/blog/chronos-pretrained-forecasting-models/</loc></url>
+<url><loc>https://kimurascientific.com/blog/gnome-and-the-stable-crystal-shortlist/</loc></url>
+<url><loc>https://kimurascientific.com/blog/graphcast-weather-forecasts-on-one-machine/</loc></url>
+<url><loc>https://kimurascientific.com/blog/gromacs-on-spot-with-checkpointing/</loc></url>
+<url><loc>https://kimurascientific.com/blog/learned-plasma-control-and-the-simulator-problem/</loc></url>
+<url><loc>https://kimurascientific.com/blog/automated-reasoning-cloud-scale-solvers/</loc></url>
 </urlset>

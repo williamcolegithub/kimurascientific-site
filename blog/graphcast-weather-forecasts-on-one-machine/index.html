@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<title>GraphCast runs a 10-day forecast on one machine | Kimura Scientific</title>
+<meta name="description" content="GraphCast produces a 10-day global forecast in under a minute on a single TPU machine. What that shift means for simulation teams.">
+<link rel="canonical" href="https://kimurascientific.com/blog/graphcast-weather-forecasts-on-one-machine/">
+<meta property="og:title" content="GraphCast runs a 10-day forecast on one machine | Kimura Scientific">
+<meta property="og:description" content="GraphCast produces a 10-day global forecast in under a minute on a single TPU machine. What that shift means for simulation teams.">
+<meta property="og:url" content="https://kimurascientific.com/blog/graphcast-weather-forecasts-on-one-machine/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=96785bd0">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GraphCast runs a 10-day forecast on one machine", "description": "GraphCast produces a 10-day global forecast in under a minute on a single TPU machine. What that shift means for simulation teams.", "mainEntityOfPage": "https://kimurascientific.com/blog/graphcast-weather-forecasts-on-one-machine/", "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": "https://kimurascientific.com"}, "datePublished": "2026-12-19T00:00:00+00:00", "isBasedOn": {"@type": "Article", "headline": "GraphCast: AI model for faster and more accurate global weather forecasting", "url": "https://deepmind.google/discover/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/", "publisher": {"@type": "Organization", "name": "Google DeepMind"}, "datePublished": "2023-11-14"}, "citation": {"@type": "Article", "headline": "GraphCast: AI model for faster and more accurate global weather forecasting", "url": "https://deepmind.google/discover/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/", "publisher": {"@type": "Organization", "name": "Google DeepMind"}, "datePublished": "2023-11-14"}, "mentions": {"@type": "Organization", "name": "Google DeepMind"}, "articleSection": "Scientific computing"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="19" height="40">Kimura Scientific</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
+</div></header>
+<main class="page"><div class="wrap">
+<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>GraphCast runs a 10-day forecast on one machine</h1><p class="src">On <a href="https://deepmind.google/discover/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/">GraphCast: AI model for faster and more accurate global weather forecasting</a>, Google DeepMind, November 14, 2023</p><p class="meta"><a href="/blog/topic/scientific-computing/">Scientific computing</a></p><div class="body">
+<p>Google DeepMind published <a href="https://deepmind.google/discover/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/">GraphCast</a> in November 2023. It is a graph neural network that forecasts global weather up to 10 days out. It works on a 0.25 degree grid, about 28 km at the equator, which is more than a million grid points. At each point it predicts five surface variables and six atmospheric variables at each of 37 altitude levels. It takes two inputs, the state six hours ago and the current state, and predicts six hours ahead, then repeats that step to reach 10 days. Training used four decades of the European Centre for Medium-Range Weather Forecasts reanalysis data. They report that it beat the center's high resolution forecast on more than 90 percent of 1,380 test variables and lead times, and on 99.7 percent in the troposphere. The model code is <a href="https://github.com/google-deepmind/graphcast">open source</a>.</p>
+<h2>Why the runtime number matters more than the accuracy number</h2>
+<p>A 10-day forecast takes under a minute on a single Google tensor processing unit machine. The post says the comparable physics forecast can take hours on a supercomputer with hundreds of machines. That is a different kind of tool, not a faster version of the same one.</p>
+<p>When a run costs a minute, you stop treating it as a batch job. You can run large ensembles, sweep initial conditions, or put the model inside an outer loop that is doing something else. Teams doing simulation work in other fields should take the pattern seriously: train a surrogate on the output of the expensive solver, then spend the saved compute on sampling and uncertainty instead of on one deterministic answer. The cost moves from inference to training, which is a one-time expense you can plan.</p>
+<h2>Where this leaves the physics code</h2>
+<p>GraphCast learned from reanalysis data, and that data was itself produced with traditional numerical weather prediction filling gaps between observations. The solver does not go away. It generates the training set, and it keeps generating it. A surrogate inherits the biases of whatever made its labels, so check what the labels are before you trust a tail case.</p>
+<p>Two more things to verify. The comparison is against one specific operational forecast system, so do not read it as beating every method. And the model predicts the variables it was trained on, nothing else. The post notes it flagged severe events it was not trained for, including cyclone tracks after a simple tracker was applied on top, and in one case predicted Hurricane Lee reaching Nova Scotia about nine days out against roughly six for traditional forecasts. That is a derived result, not a model output.</p>
+<p>If you are considering a surrogate for your own solver, we think the first question is whether you have four decades of consistent labels. Most groups do not.</p>
+</div><nav class="more" aria-label="Related posts"><h2>More on scientific computing</h2><ul><li><a href="/blog/ocelot-cat-qubit-error-correction/">Amazon&#x27;s Ocelot chip and the cost of quantum error correction</a></li><li><a href="/blog/aws-pcs-managed-slurm-for-research-clusters/">AWS Parallel Computing Service: Managed Slurm for Research Teams</a></li><li><a href="/blog/gromacs-across-three-regions-on-spot-gpus/">What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost</a></li></ul></nav></article>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
+</body>
+</html>

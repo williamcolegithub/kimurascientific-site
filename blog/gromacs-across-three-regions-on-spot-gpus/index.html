@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<title>What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost | Kimura Scientific</title>
+<meta name="description" content="Max Planck researchers spread GROMACS jobs over three AWS regions with AWS Batch and Spot GPUs. Notes on what carries over and what does not.">
+<link rel="canonical" href="https://kimurascientific.com/blog/gromacs-across-three-regions-on-spot-gpus/">
+<meta property="og:title" content="What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost | Kimura Scientific">
+<meta property="og:description" content="Max Planck researchers spread GROMACS jobs over three AWS regions with AWS Batch and Spot GPUs. Notes on what carries over and what does not.">
+<meta property="og:url" content="https://kimurascientific.com/blog/gromacs-across-three-regions-on-spot-gpus/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=96785bd0">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost", "description": "Max Planck researchers spread GROMACS jobs over three AWS regions with AWS Batch and Spot GPUs. Notes on what carries over and what does not.", "mainEntityOfPage": "https://kimurascientific.com/blog/gromacs-across-three-regions-on-spot-gpus/", "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": "https://kimurascientific.com"}, "datePublished": "2026-12-19T00:00:00+00:00", "isBasedOn": {"@type": "Article", "headline": "Large scale, cost effective GROMACS simulations using the Cyclone Solution from AWS", "url": "https://aws.amazon.com/blogs/hpc/large-scale-cost-effective-gromacs-simulations-using-the-cyclone-solution-from-aws/", "publisher": {"@type": "Organization", "name": "AWS"}, "datePublished": "2024-08-12"}, "citation": {"@type": "Article", "headline": "Large scale, cost effective GROMACS simulations using the Cyclone Solution from AWS", "url": "https://aws.amazon.com/blogs/hpc/large-scale-cost-effective-gromacs-simulations-using-the-cyclone-solution-from-aws/", "publisher": {"@type": "Organization", "name": "AWS"}, "datePublished": "2024-08-12"}, "mentions": {"@type": "Organization", "name": "AWS"}, "articleSection": "Scientific computing"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="19" height="40">Kimura Scientific</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
+</div></header>
+<main class="page"><div class="wrap">
+<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost</h1><p class="src">On <a href="https://aws.amazon.com/blogs/hpc/large-scale-cost-effective-gromacs-simulations-using-the-cyclone-solution-from-aws/">Large scale, cost effective GROMACS simulations using the Cyclone Solution from AWS</a>, AWS, August 12, 2024</p><p class="meta"><a href="/blog/topic/scientific-computing/">Scientific computing</a></p><div class="body">
+<p>Researchers at the Max Planck Institute in Göttingen and two AWS architects ran about 1,500 GROMACS simulations of 200 proteins for a project that classifies protein motion. They describe it in <a href="https://aws.amazon.com/blogs/hpc/large-scale-cost-effective-gromacs-simulations-using-the-cyclone-solution-from-aws/">Large scale, cost effective GROMACS simulations using the Cyclone Solution from AWS</a>. They used an open source AWS tool called Cyclone to run AWS Batch in three regions at once on Spot GPU instances. They had a fixed budget that had to be spent by the end of 2023. They started in late November and scaled to more than a thousand instances in mid December. In the end they spent $100,000 on about 13,000 instance-days and produced 1.88 milliseconds of trajectory, an average of 18.8 nanoseconds per dollar.</p>
+<h2>What carries over to other simulation teams</h2>
+<p>The biggest lesson is that instance choice drives cost. Their benchmarks found that small single GPU instances in the g5g, g5, and g4dn families gave the most simulated time per dollar. Big multi GPU machines and CPU instances did worse for these protein sizes. Plenty of groups default to the largest instance they can get. We think that is often the wrong call for ensembles of medium sized systems, where you care about total output and not the speed of any one run.</p>
+<p>The job design is also worth copying. Each job runs mdrun for 30 minutes at a time, copies its checkpoint and output to S3, and loops. A lost Spot node costs at most half an hour of one job. Input data was small, about 7 GB for the whole project, so jobs could run in any region without much data transfer cost. The authors report that nearly all spending went to compute, with storage and transfer close to zero. Cyclone also copied the 5 GB container image to each region so workers pulled it locally.</p>
+<h2>Where it may not fit</h2>
+<ul>
+<li>This works because each simulation fits on one GPU and needs little data. Tightly coupled multi node jobs or workflows with large shared datasets will not spread across regions this easily.</li>
+<li>They used GROMACS 2018. Newer versions use GPUs differently, so rerun the benchmarks before reusing their instance ranking.</li>
+<li>Spot prices change. The authors ranked instances on On-Demand prices for that reason and note that Spot usually kept the same order.</li>
+<li>They had to raise EC2 Spot quotas for GPU instances in each region before starting. Plan for that lead time.</li>
+<li>They left out the Arm based g5g instances, which they say could have been cheaper, because those needed a second container.</li>
+</ul>
+<p>Cyclone itself is a <a href="https://github.com/awslabs/aws-cyclone-solution">public repository on GitHub</a>. Check how actively it is maintained before you build on it.</p>
+</div><nav class="more" aria-label="Related posts"><h2>More on scientific computing</h2><ul><li><a href="/blog/ocelot-cat-qubit-error-correction/">Amazon&#x27;s Ocelot chip and the cost of quantum error correction</a></li><li><a href="/blog/aws-pcs-managed-slurm-for-research-clusters/">AWS Parallel Computing Service: Managed Slurm for Research Teams</a></li><li><a href="/blog/gromacs-lammps-on-graviton3e-compiler-choices/">GROMACS and LAMMPS on Graviton3E: Compiler Choice Matters</a></li></ul></nav></article>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
+</body>
+</html>

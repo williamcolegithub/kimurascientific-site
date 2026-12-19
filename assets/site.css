@@ -91,7 +91,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .post .body strong{color:var(--ink);font-weight:600}
 .src{font-size:1.1rem;color:var(--ink);opacity:.9;margin-top:14px}
 .posts .src{font-style:italic;font-size:1.05rem;opacity:.75;margin-top:10px}
-.more{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.more{display:block;font-size:1rem;font-weight:400;font-variant-caps:normal;letter-spacing:0;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
 .more h2{font-size:1.5rem;margin-bottom:14px}
 .more ul{list-style:none;padding:0}
 .more li{padding:6px 0;font-size:1.15rem}

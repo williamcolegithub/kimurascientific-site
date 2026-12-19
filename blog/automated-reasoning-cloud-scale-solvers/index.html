@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<title>What cloud-scale proof solvers mean for scientific software | Kimura Scientific</title>
+<meta name="description" content="Byron Cook&#x27;s essay on automated reasoning covers distributed solvers and protocol proofs. Why it matters to scientific code and where it stops.">
+<link rel="canonical" href="https://kimurascientific.com/blog/automated-reasoning-cloud-scale-solvers/">
+<meta property="og:title" content="What cloud-scale proof solvers mean for scientific software | Kimura Scientific">
+<meta property="og:description" content="Byron Cook&#x27;s essay on automated reasoning covers distributed solvers and protocol proofs. Why it matters to scientific code and where it stops.">
+<meta property="og:url" content="https://kimurascientific.com/blog/automated-reasoning-cloud-scale-solvers/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=96785bd0">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What cloud-scale proof solvers mean for scientific software", "description": "Byron Cook's essay on automated reasoning covers distributed solvers and protocol proofs. Why it matters to scientific code and where it stops.", "mainEntityOfPage": "https://kimurascientific.com/blog/automated-reasoning-cloud-scale-solvers/", "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": "https://kimurascientific.com"}, "datePublished": "2026-12-19T00:00:00+00:00", "isBasedOn": {"@type": "Article", "headline": "Automated reasoning's scientific frontiers", "url": "https://www.amazon.science/blog/automated-reasonings-scientific-frontiers", "publisher": {"@type": "Organization", "name": "Amazon Science"}, "datePublished": "2022-02-10"}, "citation": {"@type": "Article", "headline": "Automated reasoning's scientific frontiers", "url": "https://www.amazon.science/blog/automated-reasonings-scientific-frontiers", "publisher": {"@type": "Organization", "name": "Amazon Science"}, "datePublished": "2022-02-10"}, "mentions": {"@type": "Organization", "name": "Amazon Science"}, "articleSection": "Scientific computing"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="19" height="40">Kimura Scientific</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
+</div></header>
+<main class="page"><div class="wrap">
+<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>What cloud-scale proof solvers mean for scientific software</h1><p class="src">On <a href="https://www.amazon.science/blog/automated-reasonings-scientific-frontiers">Automated reasoning&#x27;s scientific frontiers</a>, Amazon Science, February 10, 2022</p><p class="meta"><a href="/blog/topic/scientific-computing/">Scientific computing</a></p><div class="body">
+<p>In February 2022, Byron Cook, who leads automated reasoning work at Amazon, wrote <a href="https://www.amazon.science/blog/automated-reasonings-scientific-frontiers">Automated reasoning's scientific frontiers</a>. Automated reasoning means using algorithms to search for mathematical proofs about programs and logic. Cook traces how the field moved from chip design in the 1990s to drivers and transportation systems, then to cloud infrastructure like cryptography, storage and networking. He says Amazon's tools now run billions of times a day. He points to solver competitions as one reason the tools got better. The 2021 winner of the main SAT competition solves nearly four times as many benchmarks in the same time as the 2010 winner. He then names three open areas. The first is spreading proof search across many machines. A distributed solver called mallob-mono won the competition's new cloud track, and Amazon built a small Rust solver that beat CVC5 and Z3 on two scheduling benchmark sets. The second is proving that distributed protocols are correct and keeping code tied to those proofs. The third is using proofs to cut the cost of compliance audits.</p>
+<h2>What it means for scientific computing teams</h2>
+<p>Scientific teams don't usually reach for solvers, but a lot of our problems fit them. Scheduling jobs on a cluster, checking configuration rules, and making sure a workflow can't reach a bad state are all logic problems. The scheduling benchmarks Cook mentions are close to the job placement problems that high performance computing centers deal with.</p>
+<p>The point about distributed solving matters too. Proof search used to be something you ran on one machine and waited on. If it spreads well across cloud machines, harder problems become practical, and the same cluster time you buy for simulation can go to verification.</p>
+<p>We also like his idea of writing protocol models in tools like TLA+ or P and checking them in the build pipeline. Teams that run pipelines across many nodes hit race conditions and retry bugs that are hard to catch with tests alone.</p>
+<h2>Where it stops</h2>
+<ul>
+<li>This is a perspective essay, not a study. The scale and growth numbers are Amazon's own and are not checked in the text.</li>
+<li>The proofs he cites cover protocols, not the code that implements them. He says so himself. Gaps between model and code are where many real bugs live.</li>
+<li>Solvers handle discrete logic well. Floating-point numerics, convergence and physical accuracy are much harder to prove things about, and the essay does not claim otherwise.</li>
+<li>A formal model takes real effort to write and keep current. Start with one small, high-risk piece, like a job scheduler or a lock protocol, before scaling up.</li>
+<li>The post is from 2022. Check current solver versions and competition results before picking tools.</li>
+</ul>
+<p>We think the essay is a good map of where proof tools are useful today and where they are still research.</p>
+</div><nav class="more" aria-label="Related posts"><h2>More on scientific computing</h2><ul><li><a href="/blog/ocelot-cat-qubit-error-correction/">Amazon&#x27;s Ocelot chip and the cost of quantum error correction</a></li><li><a href="/blog/aws-pcs-managed-slurm-for-research-clusters/">AWS Parallel Computing Service: Managed Slurm for Research Teams</a></li><li><a href="/blog/gromacs-across-three-regions-on-spot-gpus/">What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost</a></li></ul></nav></article>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<title>Amazon&#x27;s Ocelot chip and the cost of quantum error correction | Kimura Scientific</title>
+<meta name="description" content="Amazon&#x27;s Ocelot prototype uses cat qubits to cut error correction overhead. What it means for simulation teams and what is still projection.">
+<link rel="canonical" href="https://kimurascientific.com/blog/ocelot-cat-qubit-error-correction/">
+<meta property="og:title" content="Amazon&#x27;s Ocelot chip and the cost of quantum error correction | Kimura Scientific">
+<meta property="og:description" content="Amazon&#x27;s Ocelot prototype uses cat qubits to cut error correction overhead. What it means for simulation teams and what is still projection.">
+<meta property="og:url" content="https://kimurascientific.com/blog/ocelot-cat-qubit-error-correction/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=96785bd0">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Amazon's Ocelot chip and the cost of quantum error correction", "description": "Amazon's Ocelot prototype uses cat qubits to cut error correction overhead. What it means for simulation teams and what is still projection.", "mainEntityOfPage": "https://kimurascientific.com/blog/ocelot-cat-qubit-error-correction/", "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": "https://kimurascientific.com"}, "datePublished": "2026-12-19T00:00:00+00:00", "isBasedOn": {"@type": "Article", "headline": "Amazon announces Ocelot quantum chip", "url": "https://www.amazon.science/blog/amazon-announces-ocelot-quantum-chip", "publisher": {"@type": "Organization", "name": "Amazon Science"}, "datePublished": "2025-02-27"}, "citation": {"@type": "Article", "headline": "Amazon announces Ocelot quantum chip", "url": "https://www.amazon.science/blog/amazon-announces-ocelot-quantum-chip", "publisher": {"@type": "Organization", "name": "Amazon Science"}, "datePublished": "2025-02-27"}, "mentions": {"@type": "Organization", "name": "Amazon Science"}, "articleSection": "Scientific computing"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="19" height="40">Kimura Scientific</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
+</div></header>
+<main class="page"><div class="wrap">
+<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>Amazon&#x27;s Ocelot chip and the cost of quantum error correction</h1><p class="src">On <a href="https://www.amazon.science/blog/amazon-announces-ocelot-quantum-chip">Amazon announces Ocelot quantum chip</a>, Amazon Science, February 27, 2025</p><p class="meta"><a href="/blog/topic/scientific-computing/">Scientific computing</a></p><div class="body">
+<p>In February 2025, Fernando Brandão and Oskar Painter of AWS described Ocelot, Amazon's first quantum chip, in <a href="https://www.amazon.science/blog/amazon-announces-ocelot-quantum-chip">Amazon announces Ocelot quantum chip</a>. Ocelot is a superconducting prototype built to test one approach to error correction. It uses cat qubits, which store data in an oscillator. Adding photons to that oscillator makes bit flips much rarer, so the chip gets protection from energy instead of extra qubits. The chip has five cat data qubits, each with a buffer circuit, plus transmon qubits that check for the other kind of error, phase flips. A repetition code across the row of cat qubits corrects those phase flips. The authors report bit-flip times close to one second and phase-flip times around 20 microseconds. The logical error rate per cycle was 1.72% at code distance 3 and 1.65% at distance 5. The distance-5 version uses nine qubits, where a comparable surface code device would use 49. The measurements are in a <a href="https://www.nature.com/articles/s41586-025-08642-7">paper in Nature</a>.</p>
+<h2>What it means for simulation and chemistry teams</h2>
+<p>Chemistry and materials simulation are among the problems people expect quantum computers to help with. The main barrier is errors. Today's best logical qubits are still far too noisy for useful algorithms, and the post says so directly. Most of the cost of a future machine is the extra hardware spent fixing errors.</p>
+<p>Ocelot's design attacks that cost. If you suppress one kind of error in hardware, you only need a simple code for the other kind. The authors project that scaling this approach could cut error correction overhead by up to 90% compared with surface code designs. If that holds, useful machines could come sooner and cost less.</p>
+<p>For teams doing classical simulation today, we don't think this changes any near-term plan. It is worth tracking because it shifts the timeline people use to plan long-term research.</p>
+<h2>What is measured and what is projected</h2>
+<ul>
+<li>The 90% figure comes from a separate projection paper, not from measurements on Ocelot. Treat it as an estimate.</li>
+<li>A logical error rate near 1.7% per cycle is good for a first test but far from what real algorithms need. The authors call this an early step.</li>
+<li>The drop from distance 3 to distance 5 is small in total error. The phase-flip part improved more clearly. Read the paper's breakdown before drawing conclusions.</li>
+<li>This is a memory test with a handful of qubits. It does not run a chemistry algorithm or show any speedup over classical computers.</li>
+<li>Other groups use other error correction designs. Compare claims on the same terms: physical error rates, qubit counts and cycle times.</li>
+</ul>
+<p>We read this as solid hardware progress on a real cost problem. It is not yet a tool for simulation work.</p>
+</div><nav class="more" aria-label="Related posts"><h2>More on scientific computing</h2><ul><li><a href="/blog/aws-pcs-managed-slurm-for-research-clusters/">AWS Parallel Computing Service: Managed Slurm for Research Teams</a></li><li><a href="/blog/gromacs-across-three-regions-on-spot-gpus/">What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost</a></li><li><a href="/blog/gromacs-lammps-on-graviton3e-compiler-choices/">GROMACS and LAMMPS on Graviton3E: Compiler Choice Matters</a></li></ul></nav></article>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
+</body>
+</html>

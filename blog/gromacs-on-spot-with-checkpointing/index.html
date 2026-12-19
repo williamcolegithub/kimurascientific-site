@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<title>Running GROMACS on Spot Instances Without Losing Your Run | Kimura Scientific</title>
+<meta name="description" content="AWS paired GROMACS checkpoints with Slurm requeue on Spot nodes. Here is what it buys and what to test before trusting it.">
+<link rel="canonical" href="https://kimurascientific.com/blog/gromacs-on-spot-with-checkpointing/">
+<meta property="og:title" content="Running GROMACS on Spot Instances Without Losing Your Run | Kimura Scientific">
+<meta property="og:description" content="AWS paired GROMACS checkpoints with Slurm requeue on Spot nodes. Here is what it buys and what to test before trusting it.">
+<meta property="og:url" content="https://kimurascientific.com/blog/gromacs-on-spot-with-checkpointing/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=96785bd0">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Running GROMACS on Spot Instances Without Losing Your Run", "description": "AWS paired GROMACS checkpoints with Slurm requeue on Spot nodes. Here is what it buys and what to test before trusting it.", "mainEntityOfPage": "https://kimurascientific.com/blog/gromacs-on-spot-with-checkpointing/", "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": "https://kimurascientific.com"}, "datePublished": "2026-12-19T00:00:00+00:00", "isBasedOn": {"@type": "Article", "headline": "Running cost-effective GROMACS simulations using Amazon EC2 Spot Instances with AWS ParallelCluster", "url": "https://aws.amazon.com/blogs/hpc/running-gromacs-on-spot-with-checkpointing/", "publisher": {"@type": "Organization", "name": "AWS"}, "datePublished": "2022-06-09"}, "citation": {"@type": "Article", "headline": "Running cost-effective GROMACS simulations using Amazon EC2 Spot Instances with AWS ParallelCluster", "url": "https://aws.amazon.com/blogs/hpc/running-gromacs-on-spot-with-checkpointing/", "publisher": {"@type": "Organization", "name": "AWS"}, "datePublished": "2022-06-09"}, "mentions": {"@type": "Organization", "name": "AWS"}, "articleSection": "Scientific computing"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="19" height="40">Kimura Scientific</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
+</div></header>
+<main class="page"><div class="wrap">
+<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>Running GROMACS on Spot Instances Without Losing Your Run</h1><p class="src">On <a href="https://aws.amazon.com/blogs/hpc/running-gromacs-on-spot-with-checkpointing/">Running cost-effective GROMACS simulations using Amazon EC2 Spot Instances with AWS ParallelCluster</a>, AWS, June 9, 2022</p><p class="meta"><a href="/blog/topic/scientific-computing/">Scientific computing</a></p><div class="body">
+<p>Two AWS solutions architects showed how to run GROMACS on Spot Instances so that an interruption costs minutes, not the whole run. Their post is <a href="https://aws.amazon.com/blogs/hpc/running-gromacs-on-spot-with-checkpointing/">Running cost-effective GROMACS simulations using Amazon EC2 Spot Instances with AWS ParallelCluster</a>. They built a Slurm cluster with AWS ParallelCluster, a Spot queue of c6i.32xlarge nodes, and FSx for Lustre as shared storage. They installed GROMACS with Spack. The job script tells mdrun to write a checkpoint every minute and to read from that same file at start. When a Spot node goes away, ParallelCluster starts a new one and Slurm requeues the job. The job then picks up from the last checkpoint. They tested this by ending Spot instances by hand and watching the job come back.</p>
+<h2>Why this matters for simulation work</h2>
+<p>Spot capacity is much cheaper. The post cites savings of up to 90 percent off the On-Demand price. The downside is that AWS can take the instance back with a two minute warning. Long molecular dynamics runs are the kind of job that suffers most from that, since a lost day of progress wipes out the savings.</p>
+<p>The useful point here is that the pieces already exist. GROMACS has its own checkpoint flags. Slurm and ParallelCluster already handle the requeue. You mostly need to write the script so that it reads and writes the same checkpoint file name for each job. On an 82,000 atom test, writing a checkpoint every minute added about 5 to 7 seconds in total, which the authors put at under 1 percent. We think that is cheap enough that most teams should just turn it on, even for On-Demand runs, which the post also suggests.</p>
+<p>The same pattern works for any code that can restart from a saved state. Many quantum chemistry and free energy tools can do this, but check each one.</p>
+<h2>What to check first</h2>
+<ul>
+<li>The overhead number comes from one small system. Larger systems write bigger checkpoint files, so time your own before picking an interval.</li>
+<li>The test used a manual shutdown, not a real Spot reclaim. Run a few real jobs and confirm in the logs that they resume from the checkpoint and do not start over.</li>
+<li>Checkpoints must live on shared storage that outlasts the node. In this setup that was FSx for Lustre. If you delete the file system between runs, link it to S3 first, as the post describes.</li>
+<li>Multi node jobs lose all their nodes' work when any one node is reclaimed. More nodes means more chances of an interruption.</li>
+<li>The post gives no measured cost savings for a full project. The 90 percent figure is the general Spot discount ceiling, not a result from these runs.</li>
+</ul>
+</div><nav class="more" aria-label="Related posts"><h2>More on scientific computing</h2><ul><li><a href="/blog/ocelot-cat-qubit-error-correction/">Amazon&#x27;s Ocelot chip and the cost of quantum error correction</a></li><li><a href="/blog/aws-pcs-managed-slurm-for-research-clusters/">AWS Parallel Computing Service: Managed Slurm for Research Teams</a></li><li><a href="/blog/gromacs-across-three-regions-on-spot-gpus/">What a $100,000 GROMACS Run on Spot GPUs Teaches About Cost</a></li></ul></nav></article>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
+</body>
+</html>

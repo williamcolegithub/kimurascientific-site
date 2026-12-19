@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<title>A tuned language model nearly matches graph networks on molecules | Kimura Scientific</title>
+<meta name="description" content="Amazon and Nimbus tuned an LLM to predict ADME properties close to graph neural network accuracy. What it changes and what to check.">
+<link rel="canonical" href="https://kimurascientific.com/blog/tuned-language-model-molecular-property-prediction/">
+<meta property="og:title" content="A tuned language model nearly matches graph networks on molecules | Kimura Scientific">
+<meta property="og:description" content="Amazon and Nimbus tuned an LLM to predict ADME properties close to graph neural network accuracy. What it changes and what to check.">
+<meta property="og:url" content="https://kimurascientific.com/blog/tuned-language-model-molecular-property-prediction/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=96785bd0">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A tuned language model nearly matches graph networks on molecules", "description": "Amazon and Nimbus tuned an LLM to predict ADME properties close to graph neural network accuracy. What it changes and what to check.", "mainEntityOfPage": "https://kimurascientific.com/blog/tuned-language-model-molecular-property-prediction/", "publisher": {"@type": "Organization", "name": "Kimura Scientific", "url": "https://kimurascientific.com"}, "datePublished": "2026-12-19T00:00:00+00:00", "isBasedOn": {"@type": "Article", "headline": "Customized Amazon Nova models improve molecular-property prediction in drug discovery", "url": "https://www.amazon.science/blog/customized-amazon-nova-models-improve-molecular-property-prediction-in-drug-discovery", "publisher": {"@type": "Organization", "name": "Amazon Science"}, "datePublished": "2026-04-15"}, "citation": {"@type": "Article", "headline": "Customized Amazon Nova models improve molecular-property prediction in drug discovery", "url": "https://www.amazon.science/blog/customized-amazon-nova-models-improve-molecular-property-prediction-in-drug-discovery", "publisher": {"@type": "Organization", "name": "Amazon Science"}, "datePublished": "2026-04-15"}, "mentions": {"@type": "Organization", "name": "Amazon Science"}, "articleSection": "Cheminformatics"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="19" height="40">Kimura Scientific</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#team">Team</a><a class="keep" href="/blog/">Blog</a><a class="keep" href="/#contact">Contact</a></nav>
+</div></header>
+<main class="page"><div class="wrap">
+<article class="post"><p class="crumbs"><a href="/blog/">Blog</a></p><h1>A tuned language model nearly matches graph networks on molecules</h1><p class="src">On <a href="https://www.amazon.science/blog/customized-amazon-nova-models-improve-molecular-property-prediction-in-drug-discovery">Customized Amazon Nova models improve molecular-property prediction in drug discovery</a>, Amazon Science, April 15, 2026</p><p class="meta"><a href="/blog/topic/cheminformatics/">Cheminformatics</a></p><div class="body">
+<p>In April 2026, Amazon researchers and Nimbus Therapeutics reported on <a href="https://www.amazon.science/blog/customized-amazon-nova-models-improve-molecular-property-prediction-in-drug-discovery">customizing Amazon Nova models for molecular-property prediction</a>. They asked whether one tuned language model could stand in for the several graph neural networks chemists usually run. They started from Nova 2 Lite. First they did supervised fine-tuning on more than 55,000 molecules with lab measurements for 11 properties: one lipophilicity, four permeability and six clearance endpoints. That step taught the model to read SMILES strings and return structured JSON. Then they added reinforcement fine-tuning and tried three reward designs. A Huber loss reward worked best. They tested on 15,000 molecules the model had not seen. The best model averaged about 5% worse root mean squared error than a multitask graph neural network baseline. It matched or beat that baseline on 7 of the 11 properties. It also did 39% better than Claude Sonnet 4 and 37% better than the untuned Nova 2 Lite.</p>
+<h2>What it changes for cheminformatics teams</h2>
+<p>The main result is that a general language model, after real tuning, gets close to a purpose-built model on standard property endpoints. Out of the box it was not close. The post says the untuned models trailed the graph networks by roughly 40% to over 200%, depending on the property. So the tuning is the work, not the base model.</p>
+<p>The appeal is one model that takes text and molecules together, can carry chemistry context in the prompt and could later explain or suggest structures. The post lists those conversational and design features as next steps, not results.</p>
+<p>We think the reward design part is the most reusable lesson. Regression with language models needs a reward that still gives signal on big misses and stays stable near the right answer. That applies well beyond drug discovery.</p>
+<h2>What to check before relying on it</h2>
+<ul>
+<li>On average it is still a bit less accurate than the graph network. If accuracy on a specific endpoint drives decisions, keep the specialized model for that endpoint.</li>
+<li>The data is one company's internal set. Results on your chemical series and assays may differ. Check how the test split was made, since random splits tend to flatter models compared with scaffold or time splits.</li>
+<li>The post does not give per-property numbers for endpoints with little data, which is where the reinforcement step was meant to help.</li>
+<li>Ask about uncertainty. A single number from a language model gives you no error bar unless you build one.</li>
+<li>Compare total cost. A tuned model behind a hosted service has different cost, latency and data-handling terms than a small graph network you run yourself.</li>
+</ul>
+<p>Our take is that this is a credible result worth testing against your own baseline. It does not yet replace the graph networks it was measured against.</p>
+</div></article>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Kimura Consulting LLC</span><span>Washington, DC area</span></div></footer>
+</body>
+</html>
