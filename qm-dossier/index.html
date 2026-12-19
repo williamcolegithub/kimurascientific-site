@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QM Dossier | Conformer reports your client can check</title>
+<meta name="description" content="Turn a folder of Gaussian, ORCA, NWChem or Psi4 calculations into a client-ready report with relative free energies, Boltzmann populations, and a line number for every number.">
+<link rel="canonical" href="https://kimurascientific.com/qm-dossier/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta name="theme-color" content="#22363d">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4efe6;--text:#d8dad5;--line:rgba(244,239,230,.2);--red:#c4412c;--panel:rgba(8,16,22,.32);
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN",Georgia,serif;--body:"EB Garamond","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}
+html{background:#1c2c33;scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:500 20px/1.6 var(--body);font-variant-numeric:lining-nums;text-rendering:optimizeLegibility;min-height:100vh;
+  background:radial-gradient(90% 60rem at 10% 0,#34525b 0%,transparent 60%),radial-gradient(80% 70rem at 100% 12rem,#5b4a50 0%,transparent 62%),linear-gradient(175deg,#2b434b 0,#243840 40rem,#18262c 100%) #1c2c33}
+::selection{background:var(--red);color:var(--ink)}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--red)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:rgba(30,46,53,.82)}
+header div{max-width:66rem;margin:0 auto;padding:0 24px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:1.2rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.brand img{height:38px;width:auto}
+nav{display:flex;gap:28px;font-size:1.05rem;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.1em}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1}
+.hero{max-width:66rem;margin:0 auto;padding:clamp(56px,10vh,120px) 24px clamp(40px,7vh,80px)}
+.kick{font-size:1.1rem;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.12em;color:var(--ink);opacity:.85;margin:0 0 22px}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:500;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.6vw,5.4rem);line-height:1.04;letter-spacing:-.02em;margin:0;max-width:14ch}
+.lede{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.4;color:var(--ink);opacity:.92;max-width:34ch;margin:32px 0 40px}
+.btn{display:inline-block;background:var(--red);color:var(--ink);padding:16px 34px 18px;font:600 1.2rem/1 var(--body);font-variant-caps:all-small-caps;letter-spacing:.12em;text-decoration:none;border-radius:1px}
+.btn:hover{background:var(--ink);color:#1c2c33}
+.cta{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center}
+.wrap{max-width:46rem;margin:0 auto;padding:0 24px 6rem}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.12;letter-spacing:-.015em;margin:4.2rem 0 1rem;padding-top:2.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.4rem;line-height:1.25;margin:2rem 0 .4rem}
+p{margin:.8rem 0}
+strong,b{color:var(--ink);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78em;background:var(--panel);padding:.12em .4em;border-radius:3px;color:var(--ink)}
+ul{padding-left:1.25rem}li{margin:.45rem 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:1.2rem 1.5rem;margin:1.4rem 0}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.6rem 0}
+.price{border:1px solid var(--line);border-radius:2px;padding:1.4rem 1.3rem 1.2rem;background:var(--panel)}
+.price.main{border-color:var(--red);box-shadow:inset 0 3px 0 var(--red)}
+.price b{display:block;font-family:var(--serif);font-weight:500;font-size:3rem;line-height:1;margin:.5rem 0 .6rem;letter-spacing:-.02em}
+.price .who{font-size:1.05rem;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--ink)}
+.price .note{font-size:.95em;opacity:.9}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th{text-align:left;font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.3;color:var(--ink);padding:1rem 1.4rem 1rem 0;vertical-align:top;width:34%;border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid var(--line);padding:1rem 0;vertical-align:top}
+figure{margin:1.8rem 0;padding:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:2px}
+figcaption{font-size:.95em;opacity:.9;margin-top:.7rem}
+footer{border-top:1px solid var(--line);background:rgba(14,22,27,.5);padding:32px 24px 38px;font-size:1.1rem;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--ink)}
+footer div{max-width:66rem;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;opacity:.9}
+footer a{text-decoration:none}
+@media(max-width:640px){nav a:not(.keep){display:none}th,td{display:block;width:auto;padding-right:0}th{border-bottom:0;padding-bottom:.2rem}td{padding-top:0}.brand{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="brand" href="/"><img src="/assets/kimura-mark.png" alt="" width="18" height="38">Kimura Scientific</a>
+<nav><a href="#price">Price</a><a href="#buy">How to buy</a><a class="keep" href="mailto:info@kimurascientific.com?subject=QM%20Dossier">Contact</a></nav>
+</div></header>
+<div class="hero">
+<p class="kick">QM Dossier</p>
+<h1>Your client can check every number in the report.</h1>
+<p class="lede">QM Dossier turns a folder of Gaussian, ORCA, NWChem or Psi4 calculations into a conformer report, with the file and line number every value was read from.</p>
+<div class="cta"><a class="btn" href="#buy">Request a trial</a><a href="#price">See pricing</a></div>
+</div>
+<div class="wrap">
+
+<h2 style="border-top:0;margin-top:0;padding-top:0">The problem it fixes</h2>
+<p>You ran forty conformers. Now you have to turn them into a table, a population, and
+a paragraph you are willing to put your name on and invoice for.</p>
+<p>The free tools will do most of that. What they will not do is tell you what they
+left out. Run one real mixed folder through the two most common ones and you get:</p>
+<ul>
+  <li>a batch that <strong>aborts entirely</strong> because one file in fourteen would not parse;</li>
+  <li>a 52-column spreadsheet with numpy arrays printed into the cells;</li>
+  <li>and a thermochemistry table <strong>missing three good jobs</strong>, dropped with a
+      one-line warning that scrolls past, because the tool misread
+      <code>*** Psi4 exiting successfully.</code> as a failure.</li>
+</ul>
+<p>You will not notice. Neither will your client, until they do.</p>
+
+<h2>What QM Dossier does differently</h2>
+<table>
+<tr><th>Nothing is dropped silently</th>
+<td>Every calculation in the folder is either in the results or named in the report with
+the reason it is not. The counts are checked against each other.</td></tr>
+<tr><th>Every number names its line</th>
+<td><code>Gibbs free energy: line 2685, byte 158,754</code>, with the source line quoted.
+A value that was computed rather than read names its inputs instead. In the report, in
+the CSV and in the Markdown.</td></tr>
+<tr><th>It refuses to invent</th>
+<td>NWChem prints no Gibbs free energy, so QM Dossier does not calculate one from
+H and S, because that number would not be in your output file. An ORCA run that died
+before its Gibbs line keeps its enthalpy and entropy and no free energy.</td></tr>
+<tr><th>It will not count a transition state as a conformer</th>
+<td>It reads imaginary frequencies from Gaussian, ORCA and Psi4, and leaves a structure
+that has one out of the population by default, saying which and why. For NWChem it
+cannot check, and it says so on screen rather than implying it did.</td></tr>
+<tr><th>It notices when the question is wrong</th>
+<td>Point it at a folder holding two different compounds and it will not hand you a
+population. It says the set cannot be conformers of one molecule, and why.</td></tr>
+</table>
+
+<h2>What you actually send</h2>
+<figure>
+  <img src="report-example.png" alt="A QM Dossier report: title, client, a summary naming the reference conformer and the temperature, two warnings in red, a methods section, a results table with G, delta-G and populations, and a section headed 'Everything that was read is in this report'.">
+  <figcaption>A report built from three real calculations. The client named on it is made up. The two red paragraphs are
+  the product telling you what it could not verify. Most tools do not have them.</figcaption>
+</figure>
+<figure>
+  <img src="provenance-example.png" alt="The provenance appendix: for each calculation, every reported value with the file, the line number, the byte offset, and the source line itself quoted beneath it.">
+  <figcaption>The appendix. Every number, the line it came from, and that line quoted.
+  This is the part the license unlocks.</figcaption>
+</figure>
+
+<h2>It checks out against chemistry</h2>
+<p>Given three real Psi4 jobs on n-butane, QM Dossier returns
+<strong>ΔG = 0.893 kcal/mol</strong> and <strong>69.3 : 30.7</strong> anti to gauche.
+The accepted values are about 0.9 kcal/mol and about 70 : 30.</p>
+
+<h2>Who it is for</h2>
+<p>A small commercial lab that bills a client for computational chemistry, a CRO, a
+consultancy, a formulation or materials group. You are the person who signs the report.</p>
+<p>It is <strong>not</strong> for you if you are happy writing and maintaining your own
+awk scripts. Those are free, they work, and this product is not trying to beat them. It
+is for the person who has to defend the numbers to someone who is paying for them.</p>
+
+<h2>How it runs</h2>
+<ul>
+  <li><strong>One file you double-click.</strong> No Python, no conda, no pip, no install.</li>
+  <li><strong>Windows and Linux.</strong> 64-bit.</li>
+  <li><strong>Nothing leaves your machine.</strong> It serves a page to your own browser on
+      <code>127.0.0.1</code> and makes no outbound connection of any kind. It works on an
+      air-gapped machine, and the license check does too.</li>
+  <li><strong>No account, no server, no telemetry.</strong></li>
+  <li>Reads <code>.log</code>, <code>.out</code>, <code>.nwo</code>, <code>.dat</code> , 
+      by the program's own banner, not the file extension. It will not touch a log that
+      is not quantum chemistry.</li>
+  <li>A 40 GB output file opens in well under a second.</li>
+</ul>
+
+<h2 id="price">Price</h2>
+<div class="prices">
+  <div class="price"><span class="who">Academic, one user</span><b>$180</b>
+    <div class="note">Degree-granting institutions.</div></div>
+  <div class="price main"><span class="who">Commercial, one seat</span><b>$450</b>
+    <div class="note">For a lab that bills clients.</div></div>
+  <div class="price"><span class="who">Lab license</span><b>$1,500</b>
+    <div class="note">One site, up to 10 users. $150 a head.</div></div>
+</div>
+<div class="card">
+  <p><strong>The license does not expire.</strong> You buy it once and it keeps working.
+  Twelve months of updates are included; after that you can renew for updates at half
+  price, or simply carry on using the version you have.</p>
+</div>
+
+<h2 id="buy">How to buy</h2>
+<p>Licenses are sold by quote and invoice. Email
+<a href="mailto:info@kimurascientific.com?subject=QM%20Dossier%20licence">info@kimurascientific.com</a>
+with the license type and the number of users. We accept purchase orders.</p>
+<p>After payment you get a license key by email. Paste it into the program, or drop a
+<code>licence.key</code> file beside it to deploy to several machines at once.</p>
+
+<h3>Try it first</h3>
+<p>Email <a href="mailto:info@kimurascientific.com?subject=QM%20Dossier%20trial">info@kimurascientific.com</a>
+and we will send you the trial build. The unlicensed program is <strong>fully working</strong>. Harvest any folder, read any
+value, see every number. Reports are watermarked <strong>UNLICENSED</strong> and leave
+out the provenance appendix, the part you would send to a client. Nothing else is
+held back and there is no time limit.</p>
+
+<h2>Before you install</h2>
+<div class="card">
+<p><strong>Windows will warn you the first time.</strong> QM Dossier is not code-signed
+yet, so Microsoft Defender SmartScreen will say it does not recognize it. Click
+"More info" and then "Run anyway". If your machine is managed by an IT
+department you may not see "More info" at all, and they will need to install it
+for you.</p>
+<p>Every build ships with its SHA-256 checksum, so you can confirm the file you received is the one we sent.</p>
+</div>
+
+<h2>What it does not do</h2>
+<ul>
+  <li>It does not draw molecules. No 3D, no WebGL, it works over a remote desktop.</li>
+  <li>It does not run calculations or edit input files.</li>
+  <li>It does not recompute thermochemistry. The numbers are the ones your program printed.</li>
+  <li>It does not do quasi-harmonic corrections. If you need those,
+      <a href="https://github.com/patonlab/GoodVibes">GoodVibes</a> is free, good, and
+      published, use it.</li>
+  <li>No macOS build yet.</li>
+</ul>
+
+</div>
+<footer><div><span>QM Dossier 0.1.0 &middot; <a href="/">Kimura Scientific</a></span><span>Kimura Consulting LLC &middot; Washington, DC area</span></div></footer>
+</body>
+</html>

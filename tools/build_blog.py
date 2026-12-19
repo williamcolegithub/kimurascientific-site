@@ -236,7 +236,7 @@ def main():
             f'<link rel="canonical" href="{dest}"><meta http-equiv="refresh" content="0; url={dest}">'
             f'</head><body><p><a href="{dest}">This article moved to the Know Your Lines blog.</a></p></body></html>')
 
-    urls = ["/", "/blog/"] + [f"/blog/topic/{slugify(t)}/" for t in topics] + [f"/blog/{p['slug']}/" for p in posts if not p.get("canonical")]
+    urls = ["/", "/qm-dossier/", "/blog/"] + [f"/blog/topic/{slugify(t)}/" for t in topics] + [f"/blog/{p['slug']}/" for p in posts if not p.get("canonical")]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
