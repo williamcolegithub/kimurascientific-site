@@ -2,7 +2,7 @@
 
 The website of Kimura Scientific. A static site served by GitHub Pages from the `main` branch.
 
-The contact form posts to Formspree. `CNAME` must stay `kimurascientific.com`. DNS is on Cloudflare.
+Contact is by phone and email only. There is no form. `CNAME` must stay `kimurascientific.com`. DNS is on Cloudflare.
 
 ## Blog
 
